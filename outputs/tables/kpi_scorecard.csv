@@ -1,0 +1,17 @@
+KPI,Definition,Trading year 1 (Dec09-Nov10),Trading year 2 (Dec10-Nov11),Whole period (Dec09-9Dec11),YoY change (%)
+Gross revenue (£),Sum of quantity x unit price on merchandise sales lines (service lines such as postage excluded; prices assumed ex-VAT),9338039.91,9471427.05,19254950.22,1.4
+Returns value (£),"Absolute value of cancellation lines, after netting same-day order reversals",181883.53,178285.82,365253.05,-2.0
+Net revenue (£),Gross revenue - returns value,9156156.38,9293141.23,18889697.169999998,1.5
+Return rate (%),Returns value / gross revenue,1.9477698933929701,1.8823543596843728,1.8969306377152504,-3.4
+Orders,Count of distinct sales invoices,19684.0,18897.0,39393.0,-4.0
+Average order value (£),Gross revenue / orders,474.39747561471245,501.2132640101604,488.7911613738481,5.7
+Units per order,Units sold / orders,284.0979475716318,272.53897444038734,278.57065976188665,-4.1
+Active customers,Distinct registered customers with >= 1 sales invoice in the period (guest checkouts excluded: no ID),4236.0,4292.0,5851.0,1.3
+Revenue per active customer (£),Gross revenue from registered customers / active customers,1952.963335694051,1878.774047064306,2850.7385609297553,-3.8
+Repeat-customer rate (%),Active customers with >= 2 invoices in the period / active customers,66.33616619452313,63.839701770736255,72.2953341309178,-3.8
+Guest share of revenue (%),Gross revenue on lines with no Customer ID / gross revenue,11.408038841847272,14.862901150677182,13.37463286363147,30.3
+International share of net revenue (%),Net revenue outside the United Kingdom / net revenue,13.855785193568307,15.58002772330621,14.603645231439144,12.4
+Top-10 product share of net revenue (%),Net revenue of the 10 best-selling stock codes / net revenue,7.930630057674921,8.096135863847191,7.641733358714295,2.1
+Top-decile customer share of registered net spend (%),Net spend of the top 10% of registered customers / total registered net spend (whole period),,,63.2,
+Champions share of registered net spend (%),RFM segment 'Champions' (R>=4 & F>=4) spend / registered net spend (whole period),,,70.5,
+Lapsing high-value customers (#),Customers in 'At Risk' or 'Can't Lose Them' RFM segments with Monetary score >= 4 (whole period),,,344.0,

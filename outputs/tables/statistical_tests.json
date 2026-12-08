@@ -1,0 +1,52 @@
+{
+  "T1_yoy_paired": {
+    "test": "Paired t-test (+ Wilcoxon check) on 12 matched monthly net-revenue pairs",
+    "mean_diff": 11415.404166666674,
+    "ci95": [
+      -42850.58189144868,
+      65681.39022478202
+    ],
+    "t": 0.4629996981972136,
+    "p_t": 0.6523898200051718,
+    "p_wilcoxon": 0.67724609375,
+    "shapiro_p": 0.9349082437406585,
+    "total_growth_pct": 1.4960955701807332
+  },
+  "T2_aov_intl_vs_uk": {
+    "test": "Mann-Whitney U on invoice value, international vs UK (registered customers)",
+    "n_intl": 3209,
+    "n_uk": 33262,
+    "median_intl": 421.6,
+    "median_uk": 299.34,
+    "median_ratio": 1.408431883476983,
+    "ratio_ci95": [
+      1.347597660791929,
+      1.4733951478158593
+    ],
+    "U": 67911339.5,
+    "p": 8.638332091052285e-144,
+    "cliffs_delta": 0.2724895252156223
+  },
+  "T3_lapse_by_region": {
+    "test": "Chi-square test of independence: lapsed vs active by UK / International",
+    "table": {
+      "Active (R>=3)": {
+        "International": 335,
+        "UK": 3175
+      },
+      "Lapsed (R<=2)": {
+        "International": 182,
+        "UK": 2159
+      }
+    },
+    "chi2": 5.242563971074338,
+    "p": 0.02204076714675418,
+    "lapsed_pct_uk": 40.476190476190474,
+    "lapsed_pct_intl": 35.20309477756286,
+    "cramers_v": 0.029933453141948962
+  },
+  "EDA_extras": {
+    "spearman_price_qty": -0.42421698972383365,
+    "saturday_orders": 30
+  }
+}

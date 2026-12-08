@@ -1,0 +1,15 @@
+dimension,check,rows_affected,pct_of_rows,finding
+Completeness,Missing Customer ID,243007,22.767,"Guest / unregistered checkouts; usable for product & country analysis, not customer analysis"
+Completeness,Missing Description,4382,0.411,Mostly zero-price stock adjustments; recoverable via StockCode lookup where a code has other descriptions
+Validity,Price <= 0,6207,0.582,"Free items, stock write-offs and bad-debt adjustments"
+Validity,Quantity <= 0 on a non-cancellation invoice,3457,0.324,"Damaged/lost stock entries ('damages', 'check') - not customer sales"
+Validity,"Non-merchandise stock codes (postage, fees, manual, discounts, vouchers)",5911,0.554,Service / accounting lines mixed into product lines; would distort product mix
+Validity,Invoice number not 6 digits (excluding C-prefix cancellations),6,0.001,'A' invoices are accounting bad-debt adjustments
+Accuracy,|Quantity| above 99.9th percentile (600),941,0.088,"Includes a 80,995-unit order cancelled the same day -> gross/return reported separately so it nets to zero"
+Accuracy,Unit price above 99.9th percentile,1068,0.1,"Mostly postage/manual/Amazon-fee lines, not merchandise"
+Consistency,StockCodes with >1 description (after trimming/upper-casing),1212,0.114,Same product recorded under several wordings; canonical description = most frequent
+Consistency,Descriptions with leading/trailing whitespace,213035,19.959,Trimmed
+Consistency,"Non-standard country labels (EIRE, RSA, Unspecified, European Community)",18852,1.766,"EIRE->Ireland, RSA->South Africa; 'Unspecified'/'European Community' kept and flagged (not mappable)"
+Uniqueness,Exact duplicate rows,34335,3.217,Removed (risk: a few may be genuine repeat scans; impact < 3% of lines)
+Timeliness,"Rows in partial final month (Dec-2011, ends 9 Dec)",25526,2.391,Excluded from year-on-year comparisons; shown but flagged in trends
+Timeliness,Data currency (last transaction 2011-12-09),0,0.0,"Data are >14 years old: use for method and structural patterns, not for current-day sizing"
