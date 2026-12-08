@@ -1,0 +1,11 @@
+segment,customers,net_revenue,net_rev_y2,pct_of_registered_revenue,revenue_per_customer
+Champions,1470,11500648.0,6008601.0,70.5,7824.0
+Loyal,512,1639089.0,694524.0,10.0,3201.0
+At Risk,749,966333.0,182321.0,5.9,1290.0
+Potential Loyalists,702,594050.0,415568.0,3.6,846.0
+Can't Lose Them,72,482895.0,64329.0,3.0,6707.0
+Need Attention,480,416559.0,269748.0,2.6,868.0
+Lost,898,345034.0,-978.0,2.1,384.0
+Hibernating,622,250014.0,136360.0,1.5,402.0
+About to Sleep,178,71274.0,71403.0,0.4,400.0
+New Customers,168,56400.0,47674.0,0.3,336.0

@@ -1,0 +1,14 @@
+step,dimension,rule,rows_before,rows_affected,rows_after,action,rationale
+1,Consistency,"Trim whitespace, upper-case codes/descriptions, collapse spaces",1067371,213035,1067371,standardised,Prevents the same product/code appearing as several values
+2,Uniqueness,Drop exact duplicate rows (all 8 raw columns identical),1067371,34335,1033036,removed,Repeated system exports of the same line; would double-count revenue
+3,Consistency,"Harmonise country labels (EIRE->Ireland, RSA->South Africa)",1033036,18371,1033036,recoded,"Readable, standard names for the dashboard"
+4,Validity,"Route service codes (POST, DOT, M, D, S, B, C2, BANK CHARGES, ADJUST, AMAZONFEE, gift vouchers...) to service_lines",1033036,5799,1027237,moved,"Not merchandise: excluded from product mix & merchandise revenue, kept for audit"
+5,Validity,Route cancellation invoices (prefix 'C') to return_lines,1027237,17915,1009322,moved,"Returns/cancellations analysed separately so gross, returns and net revenue are all reportable"
+6,Validity,Reject lines with price <= 0 or quantity <= 0 on non-cancellation invoices,1009322,5965,1003357,removed,"Stock write-offs ('damages', 'check'), free items and adjustments - not customer purchases"
+6,Validity,Reject cancellation lines with quantity >= 0 or price <= 0,17915,0,17915,removed,Not a valid return
+7,Accuracy,"Net out reversed orders: order + cancellation, same customer/product/quantity, within 24h -> reversed_lines",1021272,2662,1018610,moved,"Data-entry corrections (e.g. an 80,995-unit order cancelled 12 minutes later) are not real demand or real returns; netting avoids inflating gross revenue AND the return rate"
+8,Consistency,Canonical description per StockCode = most frequent wording; fill missing from lookup,1018610,58893,1018610,recoded,0 missing descriptions; multiple wordings per code unified
+9,Accuracy,"Derive line_total, invoice_date, year_month, product_family (keyword rules)",1002026,1002026,1002026,derived,Enables revenue & product-mix analysis; family is an inferred label (see limitations)
+10,Accuracy,Flag quantity > 99.9th percentile (480) as is_qty_outlier,1002026,1002,1002026,flagged,Kept: legitimate wholesale bulk buys; huge cancelled orders net out because returns are tracked
+11,Privacy,Replace Customer ID with salted HMAC-SHA256 pseudonym; drop raw ID; flag guest lines,1002026,775265,1002026,pseudonymised,Raw IDs never leave the cleaning step (Section 3.23: data minimisation + pseudonymisation)
+12,Reconciliation,sales+returns+service+rejected+reversed+duplicates = raw rows,1067371,1067371,1067371,verified,Every raw row is accounted for; nothing silently lost

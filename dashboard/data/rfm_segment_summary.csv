@@ -1,0 +1,11 @@
+segment,customers,spend,pct_customers,pct_spend,avg_spend,med_recency,recommended_action
+Champions,1470,11500648.1,25.1,70.5,7823.6,17.0,"Protect: early access, loyalty perks, no blanket discounts"
+Loyal,512,1639088.8,8.8,10.0,3201.3,93.5,"Grow: cross-sell best-selling families, volume-tier offers"
+Potential Loyalists,702,595393.5,12.0,3.6,848.1,24.0,Convert: second/third-order incentive within 30 days
+New Customers,168,56399.7,2.9,0.3,335.7,30.0,"Onboard: welcome series, product-range guide"
+Need Attention,480,416558.8,8.2,2.6,867.8,100.0,Nudge: reminder before the Sep-Nov peak
+About to Sleep,178,71274.2,3.0,0.4,400.4,90.0,"Reactivate cheaply: email reminder, no discount"
+At Risk,749,966333.4,12.8,5.9,1290.2,374.0,Win back: personalised offer + account-manager call (priority)
+Can't Lose Them,72,482895.4,1.2,3.0,6706.9,310.5,Win back personally: senior outreach (highest value per head)
+Hibernating,622,250215.2,10.6,1.5,402.3,319.5,Low-cost email only; suppress after 2 attempts
+Lost,898,345039.4,15.3,2.1,384.2,551.5,Do not spend; include in annual newsletter only
