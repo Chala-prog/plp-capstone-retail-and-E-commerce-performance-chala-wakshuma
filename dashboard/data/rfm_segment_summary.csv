@@ -1,11 +1,11 @@
 segment,customers,spend,pct_customers,pct_spend,avg_spend,med_recency,recommended_action
-Champions,1470,11500648.1,25.1,70.5,7823.6,17.0,"Protect: early access, loyalty perks, no blanket discounts"
-Loyal,512,1639088.8,8.8,10.0,3201.3,93.5,"Grow: cross-sell best-selling families, volume-tier offers"
-Potential Loyalists,702,595393.5,12.0,3.6,848.1,24.0,Convert: second/third-order incentive within 30 days
-New Customers,168,56399.7,2.9,0.3,335.7,30.0,"Onboard: welcome series, product-range guide"
-Need Attention,480,416558.8,8.2,2.6,867.8,100.0,Nudge: reminder before the Sep-Nov peak
-About to Sleep,178,71274.2,3.0,0.4,400.4,90.0,"Reactivate cheaply: email reminder, no discount"
-At Risk,749,966333.4,12.8,5.9,1290.2,374.0,Win back: personalised offer + account-manager call (priority)
-Can't Lose Them,72,482895.4,1.2,3.0,6706.9,310.5,Win back personally: senior outreach (highest value per head)
-Hibernating,622,250215.2,10.6,1.5,402.3,319.5,Low-cost email only; suppress after 2 attempts
-Lost,898,345039.4,15.3,2.1,384.2,551.5,Do not spend; include in annual newsletter only
+Champions,1469,11489034.3,25.1,70.4,7821.0,17.0,"Protect: early access, loyalty perks, no blanket discounts"
+Loyal,509,1631687.5,8.7,10.0,3205.7,94.0,"Grow: cross-sell best-selling families, volume-tier offers"
+Potential Loyalists,696,600819.3,11.9,3.7,863.2,24.0,Convert: second/third-order incentive within 30 days
+New Customers,175,62085.8,3.0,0.4,354.8,31.0,"Onboard: welcome series, product-range guide"
+Need Attention,477,428144.7,8.2,2.6,897.6,100.0,Nudge: reminder before the Sep-Nov peak
+About to Sleep,184,69099.7,3.1,0.4,375.5,89.0,"Reactivate cheaply: email reminder, no discount"
+At Risk,756,962038.7,12.9,5.9,1272.5,375.0,Win back: personalised offer + account-manager call (priority)
+Can't Lose Them,73,483276.0,1.2,3.0,6620.2,319.0,Win back personally: senior outreach (highest value per head)
+Hibernating,612,243807.2,10.5,1.5,398.4,314.0,Low-cost email only; suppress after 2 attempts
+Lost,900,353853.3,15.4,2.2,393.2,551.5,Do not spend; include in annual newsletter only

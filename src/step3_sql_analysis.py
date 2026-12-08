@@ -8,7 +8,11 @@ def main():
     con = connect()
     (OUT_TAB / "sql").mkdir(parents=True, exist_ok=True)
     pd.set_option("display.width", 220, "display.max_columns", 20, "display.max_colwidth", 38)
-    for f in sorted(SQL_DIR.glob("q*.sql"), key=lambda p: int(re.findall(r"q(\d+)_", p.name)[0])):
+    query_files = [
+        path for path in SQL_DIR.glob("q*.sql")
+        if re.fullmatch(r"q\d+_.+\.sql", path.name)
+    ]
+    for f in sorted(query_files, key=lambda p: int(re.findall(r"q(\d+)_", p.name)[0])):
         sql = f.read_text()
         title = re.search(r"-- title: (.*)", sql).group(1)
         df = pd.read_sql(sql, con)

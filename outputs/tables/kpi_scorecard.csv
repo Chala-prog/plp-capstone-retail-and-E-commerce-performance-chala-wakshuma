@@ -13,5 +13,5 @@ Guest share of revenue (%),Gross revenue on lines with no Customer ID / gross re
 International share of net revenue (%),Net revenue outside the United Kingdom / net revenue,13.855785193568307,15.58002772330621,14.603645231439144,12.4
 Top-10 product share of net revenue (%),Net revenue of the 10 best-selling stock codes / net revenue,7.930630057674921,8.096135863847191,7.641733358714295,2.1
 Top-decile customer share of registered net spend (%),Net spend of the top 10% of registered customers / total registered net spend (whole period),,,63.2,
-Champions share of registered net spend (%),RFM segment 'Champions' (R>=4 & F>=4) spend / registered net spend (whole period),,,70.5,
-Lapsing high-value customers (#),Customers in 'At Risk' or 'Can't Lose Them' RFM segments with Monetary score >= 4 (whole period),,,344.0,
+Champions share of registered net spend (%),RFM segment 'Champions' (R>=4 & F>=4) spend / registered net spend (whole period),,,70.4,
+Lapsing high-value customers (#),Customers in 'At Risk' or 'Can't Lose Them' RFM segments with Monetary score >= 4 (whole period),,,342.0,

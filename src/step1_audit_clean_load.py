@@ -1,8 +1,52 @@
 """Phase 3 - Process: audit raw data, clean it, write the cleaning log, load SQLite."""
+import sqlite3
 import pandas as pd
 from config import *
 from cleaning import load_raw, audit_quality, clean_retail
-from utils import get_salt, connect
+from utils import get_salt
+
+def load_clean_tables_to_sqlite(tables, audit, log, db_path=DB_PATH):
+    """Replace the local SQLite tables with audited, cleaned data and dimensions."""
+    db_path = Path(db_path)
+    db_path.parent.mkdir(parents=True, exist_ok=True)
+    if db_path.exists():
+        db_path.unlink()
+    con = sqlite3.connect(db_path)
+    for name, table in tables.items():
+        table.to_sql(name, con, index=False)
+    log.to_sql("cleaning_log", con, index=False)
+    audit.to_sql("data_quality_audit", con, index=False)
+    con.executescript("""
+    CREATE TABLE products AS
+      SELECT stock_code, MIN(description) AS description, MIN(product_family) AS product_family
+      FROM (SELECT stock_code, description, product_family FROM sales_lines
+            UNION SELECT stock_code, description, product_family FROM return_lines)
+      GROUP BY stock_code;
+    CREATE TABLE invoices AS
+      SELECT invoice, MIN(invoice_date) AS invoice_date, MIN(year_month) AS year_month,
+             customer_key, country, COUNT(*) AS n_lines, SUM(quantity) AS units,
+             ROUND(SUM(line_total),2) AS order_value
+      FROM sales_lines GROUP BY invoice, customer_key, country;
+    CREATE TABLE customers AS
+      SELECT customer_key, MIN(invoice_date) AS first_purchase, MAX(invoice_date) AS last_purchase,
+             COUNT(DISTINCT invoice) AS n_invoices, ROUND(SUM(line_total),2) AS gross_spend
+      FROM sales_lines WHERE customer_key IS NOT NULL GROUP BY customer_key;
+    CREATE VIEW lines_all AS
+      SELECT 'sale' AS line_type, invoice, stock_code, product_family, quantity, line_total, invoice_date, year_month, customer_key, country FROM sales_lines
+      UNION ALL
+      SELECT 'return', invoice, stock_code, product_family, quantity, line_total, invoice_date, year_month, customer_key, country FROM return_lines;
+    CREATE INDEX ix_s_date ON sales_lines(invoice_date);
+    CREATE INDEX ix_s_cust ON sales_lines(customer_key);
+    CREATE INDEX ix_s_code ON sales_lines(stock_code);
+    CREATE INDEX ix_r_code ON return_lines(stock_code);
+    """)
+    con.commit()
+    counts = {
+        table: con.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
+        for table in ("sales_lines", "return_lines", "service_lines", "rejected_lines", "products", "invoices", "customers")
+    }
+    con.close()
+    return counts
 
 def main():
     for d in (OUT_TAB, DB_PATH.parent, DOCS):
@@ -16,47 +60,9 @@ def main():
     tables, log = clean_retail(raw, salt=get_salt())
     log.to_csv(OUT_TAB / "cleaning_log.csv", index=False)
 
-    if DB_PATH.exists():
-        DB_PATH.unlink()
-    con = connect()
-    for name, t in tables.items():
-        t.to_sql(name, con, index=False)
-    log.to_sql("cleaning_log", con, index=False)
-    audit.to_sql("data_quality_audit", con, index=False)
-
-    # Dimension / grain tables -------------------------------------------------
-    con.executescript("""
-    CREATE TABLE products AS
-      SELECT stock_code, MIN(description) AS description, MIN(product_family) AS product_family
-      FROM (SELECT stock_code, description, product_family FROM sales_lines
-            UNION SELECT stock_code, description, product_family FROM return_lines)
-      GROUP BY stock_code;                                   -- grain: one row per product (stock_code)
-
-    CREATE TABLE invoices AS
-      SELECT invoice, MIN(invoice_date) AS invoice_date, MIN(year_month) AS year_month,
-             customer_key, country, COUNT(*) AS n_lines, SUM(quantity) AS units,
-             ROUND(SUM(line_total),2) AS order_value
-      FROM sales_lines GROUP BY invoice, customer_key, country;   -- grain: one row per sales invoice
-
-    CREATE TABLE customers AS
-      SELECT customer_key, MIN(invoice_date) AS first_purchase, MAX(invoice_date) AS last_purchase,
-             COUNT(DISTINCT invoice) AS n_invoices, ROUND(SUM(line_total),2) AS gross_spend
-      FROM sales_lines WHERE customer_key IS NOT NULL GROUP BY customer_key;  -- grain: one row per pseudonymised customer
-
-    CREATE VIEW lines_all AS
-      SELECT 'sale' AS line_type, invoice, stock_code, product_family, quantity, line_total, invoice_date, year_month, customer_key, country FROM sales_lines
-      UNION ALL
-      SELECT 'return', invoice, stock_code, product_family, quantity, line_total, invoice_date, year_month, customer_key, country FROM return_lines;
-
-    CREATE INDEX ix_s_date ON sales_lines(invoice_date);
-    CREATE INDEX ix_s_cust ON sales_lines(customer_key);
-    CREATE INDEX ix_s_code ON sales_lines(stock_code);
-    CREATE INDEX ix_r_code ON return_lines(stock_code);
-    """)
-    con.commit()
-    for t in ["sales_lines", "return_lines", "service_lines", "rejected_lines", "products", "invoices", "customers"]:
-        print(f"  {t:15s}{con.execute(f'SELECT COUNT(*) FROM {t}').fetchone()[0]:>10,}")
-    con.close()
+    counts = load_clean_tables_to_sqlite(tables, audit, log)
+    for table, count in counts.items():
+        print(f"  {table:15s}{count:>10,}")
 
     # Markdown audit report -----------------------------------------------------
     md = ["# Data Quality Audit & Cleaning Log", "", "_Auto-generated by `src/step1_audit_clean_load.py`. Do not edit by hand._", "",

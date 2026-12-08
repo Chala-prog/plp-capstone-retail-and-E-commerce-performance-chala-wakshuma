@@ -188,6 +188,20 @@ sheet(ws, "Cleaning log", "Output of clean_retail(): every raw row is accounted 
 for i, r in enumerate(log.itertuples(index=False), 5):
     for j, v in enumerate([r.step, r.dimension, r.rule, r.rows_before, r.rows_affected, r.rows_after, r.action], 1):
         put(ws, i, j, v, INT if j in (4, 5, 6) else None)
+filter_rows = {
+    "KPI Scorecard": 4 + len(sc),
+    "Monthly Trend": 4 + len(mon),
+    "Product Families": 4 + len(fam),
+    "Countries": 4 + len(ctry),
+    "Top Products": 4 + len(prod),
+    "RFM Segments": 4 + len(seg),
+    "Win-back Scenarios": 10,
+    "Cleaning Log": 4 + len(log),
+}
+for sheet_name, last_row in filter_rows.items():
+    ws = wb[sheet_name]
+    ws.auto_filter.ref = f"A4:{L(ws.max_column)}{last_row}"
+
 wb.save(OUT_XLS / "retail_summary_for_stakeholders.xlsx")
 
 # ================================================================ LOOKER STUDIO DATA PACK

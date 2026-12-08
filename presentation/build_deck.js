@@ -34,7 +34,7 @@ let s = pres.addSlide({ masterName: "TITLE_DARK", sectionTitle: "Open" });
 s.addText("Who drives growth, who is slipping away, and where should the next promotion aim?", { x: 0.7, y: 1.2, w: 8.6, h: 1.6, fontSize: 30, bold: true, color: "FFFFFF", margin: 0, isTextBox: true, valign: "top" });
 s.addText("Retail & E-commerce Performance  |  RFM segmentation and time-series analysis of 1.07m invoice lines", { x: 0.7, y: 3.1, w: 8.6, h: 0.5, fontSize: 14, color: "C9D6E8", margin: 0, isTextBox: true });
 s.addText("Chala Wakshuma  |  Junior Data Analyst  |  Data: UCI Online Retail II (CC BY 4.0)", { x: 0.7, y: 4.6, w: 8.6, h: 0.4, fontSize: 11, color: "9FB3CC", margin: 0, isTextBox: true });
-s.addNotes("0:00-0:30. Introduce myself and the question the Commercial Director asked. One sentence answer teaser: revenue is flat, the core is concentrated, and 344 valuable customers are slipping.");
+s.addNotes("0:00-0:30. Introduce myself and the question the Commercial Director asked. One sentence answer teaser: revenue is flat, the core is concentrated, and 342 valuable customers are slipping.");
 
 // 2 Decision --------------------------------------------------------------
 pres.addSection({ title: "Story" });
@@ -42,7 +42,7 @@ s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Story" });
 T(s, "The decision: protect the core or buy new growth? The data say protect first.");
 card(s, 0.5, 1.4, 2.9, 1.9, "Flat", "Net revenue +1.5% year on year (p = 0.65): not distinguishable from zero growth", NAVY, "c1");
 card(s, 3.55, 1.4, 2.9, 1.9, "70%", "of spend comes from 25% of customers (Champions)", TEAL, "c2");
-card(s, 6.6, 1.4, 2.9, 1.9, "344", "high-value customers lapsing: £951k spend in year 1, £179k in year 2", ORANGE, "c3");
+card(s, 6.6, 1.4, 2.9, 1.9, "342", "high-value customers lapsing: £941k spend in year 1, £184k in year 2", ORANGE, "c3");
 s.addText([{ text: "Business question  ", options: { bold: true, color: NAVY } },
   { text: "Which products and regions drive growth, which customers are most valuable and at risk, and where should the next promotion be targeted?", options: { color: INK } }],
   { x: 0.5, y: 3.65, w: 9, h: 0.9, fontSize: 13, margin: 0, isTextBox: true, valign: "top" });
@@ -62,7 +62,7 @@ s.addText([{ text: "Privacy by design", options: { bold: true, color: NAVY, brea
   { text: "Published files hold aggregates only", options: { bullet: true, breakLine: true } },
   { text: "Countries with <10 customers pooled", options: { bullet: true } }],
   { x: 6.75, y: 1.45, w: 2.6, h: 2.65, fontSize: 11, color: INK, margin: 0, isTextBox: true, valign: "top", paraSpaceAfter: 6 });
-s.addText("Audited on six quality dimensions; cleaning function returns a log; clean tables loaded to SQLite; 3 unit tests assert row reconciliation.", { x: 0.5, y: 4.4, w: 9, h: 0.5, fontSize: 11, italic: true, color: "555555", margin: 0, isTextBox: true });
+s.addText("Audited on six quality dimensions; cleaning function returns a log; clean tables loaded to SQLite; 4 unit tests assert row reconciliation.", { x: 0.5, y: 4.4, w: 9, h: 0.5, fontSize: 11, italic: true, color: "555555", margin: 0, isTextBox: true });
 s.addNotes("1:15-2:15. Trust before insight. Highlight the reversal rule: a naive analysis would have reported an 80,995-unit sale and a 95%-return product. Customer ID is pseudonymised before anything is stored.");
 
 // 4 Growth -----------------------------------------------------------------
@@ -90,20 +90,20 @@ s.addNotes("3:30-4:30. Kitchen & dining +267k, Storage +127k, Seasonal +61k. Can
 
 // 6 Customers -------------------------------------------------------------------
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Story" });
-T(s, "RFM shows a concentrated core and a slipping, high-value group worth £0.77m a year");
+T(s, "RFM shows a concentrated core and a slipping, high-value group down £757k year on year");
 s.addChart(pres.charts.BAR, [{ name: "% of customers", labels: D.seg.l, values: D.seg.c }, { name: "% of spend", labels: D.seg.l, values: D.seg.s }],
   Object.assign({ x: 0.4, y: 1.2, w: 6.4, h: 3.9, barDir: "col", barGrouping: "clustered", chartColors: [GREY, NAVY], showLegend: true, legendPos: "t", legendFontSize: 9,
     showTitle: true, title: "RFM segments: share of customers vs share of spend (%)", titleFontSize: 11, titleColor: INK, titleFontFace: "Arial", catAxisLabelRotate: 315 }, axisStyle));
-card(s, 7.0, 1.3, 2.55, 1.15, "1,470", "Champions: 25% of customers, 70% of spend", NAVY, "s1");
-card(s, 7.0, 2.55, 2.55, 1.15, "344", "At Risk / Can't Lose Them with high spend", ORANGE, "s2");
-card(s, 7.0, 3.8, 2.55, 1.15, "£951k > £179k", "their spend, year 1 to year 2", ORANGE, "s3");
-s.addNotes("4:30-5:45. RFM (Section 5.8): recency, frequency (distinct invoices), monetary (net of returns), scored 1-5 by quintile and mapped to 10 named segments. The decision-relevant group is At Risk + Can't Lose Them with Monetary score >= 4: 250 UK At Risk, 67 UK Can't Lose Them averaging £6.8k each, 26 international. Region is not a useful targeting variable (chi-square Cramer's V = 0.03).");
+card(s, 7.0, 1.3, 2.55, 1.15, "1,469", "Champions: 25% of customers, 70% of spend", NAVY, "s1");
+card(s, 7.0, 2.55, 2.55, 1.15, "342", "At Risk / Can't Lose Them with high spend", ORANGE, "s2");
+card(s, 7.0, 3.8, 2.55, 1.15, "£941k > £184k", "their spend, year 1 to year 2", ORANGE, "s3");
+s.addNotes("4:30-5:45. RFM (Section 5.8): recency, frequency (distinct invoices), monetary (net of returns), scored 1-5 by quintile and mapped to 10 named segments. The decision-relevant group is At Risk + Can't Lose Them with Monetary score >= 4: the published breakdown includes 247 UK At Risk, 68 UK Can't Lose Them averaging £6.7k each, and 26 international At Risk. Region is not a useful targeting variable (chi-square Cramer's V = 0.03).");
 
 // 7 Recommendations ----------------------------------------------------------------
 pres.addSection({ title: "Act" });
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Act" });
 T(s, "Recommendation: a targeted win-back before the autumn peak, not a blanket discount");
-const recs = [["1  Win back", "Late Aug / early Sep: personal outreach to 67 UK 'Can't Lose Them'; offer email to 250 UK + 26 intl 'At Risk'. 20% hold-out group.", ORANGE],
+const recs = [["1  Win back", "Late Aug / early Sep: personal outreach to 68 UK 'Can't Lose Them'; offer email to the 'At Risk' segment. 20% hold-out group.", ORANGE],
   ["2  Protect", "Champions get early access to autumn ranges, no price cuts. They already buy often (median 10 orders).", NAVY],
   ["3  Weight the mix", "Lead with Kitchen & dining, Storage, Seasonal. Pilot France, Spain, Belgium. Review Candles & fragrance first.", TEAL],
   ["4  Fix leaks", "Account-creation incentive at checkout: guest revenue share rose 11.4% to 14.9% and cannot be targeted.", GREY]];
@@ -118,12 +118,12 @@ s.addNotes("5:45-6:45. Answer to 'where should the next promotion be targeted': 
 
 // 8 Impact & limitations ----------------------------------------------------------------
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Act" });
-T(s, "Impact is modest but measurable: £34k to £128k net gain, base case £64k");
+T(s, "Impact is modest but measurable: £34k to £127k net gain, base case £63k");
 const hdr = (t) => ({ text: t, options: { fontSize: 9.5, bold: true, color: "FFFFFF", fill: { color: NAVY }, align: "center" } });
 s.addTable([[hdr("Scenario"), hdr("Reactivated"), hdr("Spend recovered"), hdr("Net gain after 10% discount"), hdr("% of net revenue")],
-  ["Low", "10%", "40%", "£34k", "0.4%"], ["Base", "15%", "50%", "£64k", "0.7%"], ["High", "25%", "60%", "£128k", "1.4%"]],
+  ["Low", "10%", "40%", "£34k", "0.4%"], ["Base", "15%", "50%", "£63k", "0.7%"], ["High", "25%", "60%", "£127k", "1.4%"]],
   { x: 0.5, y: 1.3, w: 5.4, colW: [0.8, 1.1, 1.1, 1.5, 0.9], fontSize: 10, color: INK, align: "center", border: { type: "solid", pt: 0.5, color: "D0D5DB" }, rowH: 0.38 });
-s.addText("Assumptions, not forecasts (editable in the Excel workbook). Success test: >=15% of the 344 reactivated within 90 days vs hold-out.", { x: 0.5, y: 3.0, w: 5.4, h: 0.7, fontSize: 10.5, italic: true, color: "555555", margin: 0, isTextBox: true, valign: "top" });
+s.addText("Assumptions, not forecasts (editable in the Excel workbook). Success test: >=15% of the 342 reactivated within 90 days vs hold-out.", { x: 0.5, y: 3.0, w: 5.4, h: 0.7, fontSize: 10.5, italic: true, color: "555555", margin: 0, isTextBox: true, valign: "top" });
 s.addText([{ text: "Limitations", options: { bold: true, color: NAVY, breakLine: true } },
   { text: "2009-2011 single retailer: method, not today's sizing", options: { bullet: true, breakLine: true } },
   { text: "23% of lines have no customer ID", options: { bullet: true, breakLine: true } },
@@ -131,7 +131,7 @@ s.addText([{ text: "Limitations", options: { bold: true, color: NAVY, breakLine:
   { text: "12 monthly pairs: low power; RFM is descriptive", options: { bullet: true, breakLine: true } },
   { text: "Observational: only a hold-out proves uplift", options: { bullet: true } }],
   { x: 6.3, y: 1.3, w: 3.2, h: 3.4, fontSize: 11, color: INK, margin: 0, isTextBox: true, valign: "top", paraSpaceAfter: 5 });
-s.addNotes("6:45-7:00 (+ buffer). Be upfront: the prize is protecting spend that has already lapsed (£0.77m a year), the campaign gain is a fraction of that. Margin is not in the data.");
+s.addNotes("6:45-7:00 (+ buffer). Be upfront: the group's net spend fell by £757k year on year; the campaign gain is a fraction of that. Margin is not in the data.");
 
 // 9 Live code ----------------------------------------------------------------------------
 pres.addSection({ title: "Code" });
