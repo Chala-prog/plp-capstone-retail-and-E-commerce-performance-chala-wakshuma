@@ -1,8 +1,0 @@
-pandas>=2.2
-numpy>=1.26
-scipy>=1.11
-matplotlib>=3.8
-openpyxl>=3.1
-tabulate>=0.9        # pandas.to_markdown for the audit report
-pytest>=8.0          # tests/
-jupyter>=1.0         # notebooks/ (optional)
