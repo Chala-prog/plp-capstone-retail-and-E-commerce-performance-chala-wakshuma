@@ -66,7 +66,7 @@ def pseudonymise(ids: pd.Series, salt: str) -> pd.Series:
 def load_raw(path) -> pd.DataFrame:
     try:
         df = pd.read_csv(path, encoding="utf-8", dtype={"Invoice": str, "StockCode": str})
-    except UnicodeDecodeError:          # Kaggle copy of the CSV is latin-1 encoded
+    except UnicodeDecodeError:          # some CSV exports are latin-1 encoded
         df = pd.read_csv(path, encoding="latin1", dtype={"Invoice": str, "StockCode": str})
     df["InvoiceDate"] = pd.to_datetime(df["InvoiceDate"])
     return df

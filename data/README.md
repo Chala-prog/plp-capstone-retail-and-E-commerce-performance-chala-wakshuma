@@ -4,25 +4,54 @@
 | | |
 |---|---|
 | **Dataset** | Online Retail II |
-| **Primary source** | UCI Machine Learning Repository - https://archive.ics.uci.edu/dataset/502/online+retail+ii |
+| **Source** | UCI Machine Learning Repository - https://archive.ics.uci.edu/dataset/502/online+retail+ii |
 | **Citation** | Chen, D. (2012). *Online Retail II* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5CG6D |
-| **Kaggle copy used** | https://www.kaggle.com/code/johnmantios/online-retail-ii-rfm-clustering-analysis/input (CSV of the same data) |
 | **Licence** | Creative Commons Attribution 4.0 International (**CC BY 4.0**) - reuse permitted with attribution |
 | **Date accessed** | **7 December 2026** |
 | **Coverage** | 1 Dec 2009 - 9 Dec 2011; UK-based non-store online giftware retailer (many customers are wholesalers) |
-| **Size / integrity** | 1,067,371 rows x 8 columns; `online_retail_II.csv` MD5 `b976b68a99a7131a981e285753b68bb6` (the UCI `.xlsx` holds identical rows in two sheets) |
+| **Size / integrity** | 1,067,371 rows x 8 columns (sheet *Year 2009-2010*: 525,461 rows; sheet *Year 2010-2011*: 541,910 rows). Check after loading: `len(df) == 1_067_371` |
 | **Generator** | None used (real data) |
 
-## 2. Raw file and download instructions (file exceeds 50 MB)
-The raw files are **not committed** (CSV 95 MB, XLSX 46 MB; they also contain raw Customer IDs). Obtain them with either option:
+## 2. Raw data: how to get it into the repo and run it
+The raw data is **not stored in Git**: the CSV is 95 MB and the XLSX 46 MB (GitHub warns above 50 MB and rejects files above 100 MB; its browser uploader accepts only 25 MB), and the files contain raw Customer IDs. The pipeline expects one of these files in `data/raw/`:
 
-1. **Automatic:** `python src/step0_get_data.py` downloads the official zip from UCI and writes `data/raw/online_retail_II.csv` (or converts an `.xlsx` already in `data/raw/`). `python run_all.py` calls it for you.
-2. **Manual:** download from the UCI or Kaggle link above and place `online_retail_II.csv` (or `online_retail_II.xlsx`) in `data/raw/`.
+| File | Source |
+|---|---|
+| `online_retail_II.xlsx` (two sheets) | the official UCI download |
+| `online_retail_II.csv` (one sheet) | generated automatically from the xlsx by `src/step0_get_data.py` |
+
+**Option A - automatic (recommended).** Needs internet access to archive.ics.uci.edu.
+```bash
+python run_all.py          # step 0 downloads the UCI zip, saves data/raw/online_retail_II.xlsx, converts it to CSV, then runs everything
+```
+**Option B - manual download (if A is blocked or you are offline).**
+1. Open https://archive.ics.uci.edu/dataset/502/online+retail+ii and click **Download** (a zip of about 45 MB).
+2. Unzip it and copy `online_retail_II.xlsx` into the repo folder `data/raw/` (create the folder if it is missing).
+3. Run `python run_all.py`. Step 0 sees the xlsx, writes the CSV (about 1-2 minutes) and the notebooks run on it.
+
+**Option C - you already have the CSV or XLSX.** Copy it into `data/raw/` with exactly the name `online_retail_II.csv` or `online_retail_II.xlsx`, then `python run_all.py`. Required columns: `Invoice, StockCode, Description, Quantity, InvoiceDate, Price, Customer ID, Country`.
+
+**Check it worked.** `data/processed/retail.db` is created by `notebooks/01_cleaning.ipynb`, and its cleaning log must end with the reconciliation row (1,067,371 raw rows accounted for).
+
+**Troubleshooting**
+| Problem | Fix |
+|---|---|
+| `FileNotFoundError ... online_retail_II` | The file is not in `data/raw/` or has a different name (check `.xlsx`/`.csv`, no `(1)` suffix). |
+| Download fails or times out | Use Option B. |
+| `ModuleNotFoundError` | Run `pip install -r requirements.txt` inside your virtual environment. |
+| Excel conversion is slow | Normal: reading the 46 MB xlsx takes about a minute, and happens once. |
+
+**If your instructor requires the raw file inside the repository.** Commit only the XLSX (46 MB, under GitHub's 50 MB warning), from the command line or GitHub Desktop, not the browser uploader:
+```bash
+git add -f data/raw/online_retail_II.xlsx      # -f overrides .gitignore
+git commit -m "Add raw UCI Online Retail II (CC BY 4.0)" && git push
+```
+For a larger file use Git LFS (`git lfs install && git lfs track "data/raw/*.csv"`). Do not commit `data/processed/retail.db` or `.salt`. Because the raw file contains the retailer's original Customer IDs, add this sentence to the Ethics statement below: *"The unmodified public UCI file is included as the source of record; all analysis outputs use pseudonymised IDs."*
 
 | Folder | Contents | In Git? |
 |---|---|---|
-| `raw/` | `online_retail_II.csv` / `.xlsx` | No (git-ignored) |
-| `processed/` | `retail.db` - SQLite with cleaned, pseudonymised tables, built by `notebooks/01_cleaning.ipynb` | No (regenerated) |
+| `raw/` | `online_retail_II.xlsx` / `.csv` | No by default (git-ignored) |
+| `processed/` | `retail.db`, built by `notebooks/01_cleaning.ipynb` | No (regenerated) |
 
 ## 3. Fields used and how
 | Raw field | Type | Used for | Personal / sensitive? | Treatment |

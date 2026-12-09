@@ -78,7 +78,7 @@ The raw file is >50 MB and not stored in Git; `run_all.py` fetches it (see [`dat
 Build steps, calculated fields and acceptance checks: [`docs/05_dashboard_build_guide.md`](docs/05_dashboard_build_guide.md). Data pack: `dashboard/data/` (aggregates only). Layout preview: ![dashboard](reports/dashboard.png)
 
 ## 7. Data source, licence and date accessed
-Chen, D. (2012). *Online Retail II* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5CG6D - https://archive.ics.uci.edu/dataset/502/online+retail+ii (Kaggle copy: https://www.kaggle.com/code/johnmantios/online-retail-ii-rfm-clustering-analysis/input).
+Chen, D. (2012). *Online Retail II* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5CG6D - https://archive.ics.uci.edu/dataset/502/online+retail+ii.
 **Licence:** CC BY 4.0. **Date accessed:** 7 December 2026. No generator was used. Ethics and privacy: [`data/README.md`](data/README.md).
 
 ## 8. Method notes and limitations
