@@ -88,6 +88,6 @@ Chen, D. (2012). *Online Retail II* [Dataset]. UCI Machine Learning Repository. 
 
 ## 9. Author details
 **Chala Wakshuma** - Junior Data Analyst, Power Learn Project (PLP) Africa capstone, Retail and E-commerce Performance track.
-GitHub: [@Chala-prog](https://github.com/Chala-prog) | Email / LinkedIn: _add here_
+GitHub: [@Chala-prog](https://github.com/Chala-prog) | Email / LinkedIn: linkedin.com/in/chala-wakshuma-a3b681184 
 
 Code: MIT ([`LICENSE`](LICENSE)). Data: CC BY 4.0 (Chen, 2012).
