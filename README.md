@@ -46,6 +46,7 @@ src/
 notebooks/
   01_cleaning.ipynb            six-dimension audit, cleaning log, load to SQLite
   02_eda.ipynb                 univariate, time series, bivariate, RFM segmentation + charts
+  run_in_colab.ipynb           one-click browser runner (Google Colab)
   03_analysis.ipynb            SQL via pd.read_sql, KPI scorecard + definitions, statistical tests, scenario
 sql/
   queries.sql                  10 commented queries (JOIN, GROUP BY + HAVING, window functions)
@@ -69,6 +70,8 @@ pip install -r requirements.txt
 python run_all.py                                         # downloads data if absent, runs the 3 notebooks, builds reports/
 pytest -q                                                 # unit tests
 ```
+**In your browser (no installation):** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Chala-prog/plp-capstone-retail-and-E-commerce-performance-chala-wakshuma/blob/main/notebooks/run_in_colab.ipynb) - or GitHub **Code > Codespaces > Create codespace**, then run the commands above in its terminal.
+
 Or open the notebooks in order: `01_cleaning` -> `02_eda` -> `03_analysis`, then run `python src/export_reports.py`.
 The raw file is >50 MB and not stored in Git; `run_all.py` fetches it (see [`data/README.md`](data/README.md)). Optional: `export RETAIL_SALT="..."` sets the pseudonymisation salt (otherwise a git-ignored `.salt` file is created); aggregate results do not depend on it.
 
@@ -88,6 +91,6 @@ Chen, D. (2012). *Online Retail II* [Dataset]. UCI Machine Learning Repository. 
 
 ## 9. Author details
 **Chala Wakshuma** - Junior Data Analyst, Power Learn Project (PLP) Africa capstone, Retail and E-commerce Performance track.
-GitHub: [@Chala-prog](https://github.com/Chala-prog) | Email / LinkedIn: linkedin.com/in/chala-wakshuma-a3b681184 
+GitHub: [@Chala-prog](https://github.com/Chala-prog) | LinkedIn: [linkedin.com/in/chala-wakshuma-a3b681184](https://www.linkedin.com/in/chala-wakshuma-a3b681184)
 
 Code: MIT ([`LICENSE`](LICENSE)). Data: CC BY 4.0 (Chen, 2012).

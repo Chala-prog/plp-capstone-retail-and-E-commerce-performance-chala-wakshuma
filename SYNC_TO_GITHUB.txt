@@ -1,0 +1,11 @@
+Run these in your LOCAL clone of the repo (after copying the new files over it), then push.
+They remove the stale files that are still on GitHub from earlier versions.
+
+git rm -r --ignore-unmatch sql/q1_monthly_trend.sql sql/q2_top_products_pareto.sql sql/q3_country_growth.sql sql/q4_customer_concentration.sql sql/q5_cohort_retention.sql sql/q6_rfm_segment_value.sql sql/q7_family_growth.sql sql/q8_return_hotspots.sql sql/q9_seasonality.sql sql/q10_promotion_targets.sql
+git rm -r --ignore-unmatch src/step1_audit_clean_load.py src/step2_rfm.py src/step3_sql_analysis.py src/step4_eda_kpi_stats.py src/step5_exports.py
+git rm -r --ignore-unmatch docs/06_executive_summary.md docs/06_executive_summary.docx docs/06_executive_summary.pdf
+git rm -r --ignore-unmatch presentation dashboard/dashboard_preview.png notebooks/retail_analysis_walkthrough.ipynb outputs/excel
+git add -A
+git status            # check: no data/raw files, no .salt, no retail.db should be listed
+git commit -m "Sync final capstone: self-bootstrapping notebooks, Colab runner, .gitignore, remove stale files"
+git push
