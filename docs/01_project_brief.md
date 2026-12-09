@@ -23,11 +23,11 @@ Revenue is reported monthly but nobody has analysed the transaction history prop
 ## 4. Analytical questions
 | # | Question | Method (where) | Output |
 |---|---|---|---|
-| Q1 | How has net revenue trended, and is year-on-year growth statistically real? | Time-series view (Section 4.8): monthly trend, MoM, 3-month moving average, YoY on two complete trading years; paired test | SQL `q1`, Fig 02-03, test T1 |
-| Q2 | Which product families and countries drive growth (or decline)? | Conditional aggregation Y1 vs Y2; GROUP BY ... HAVING (>= 10 customers) | SQL `q3`, `q7`, Fig 10-11 |
-| Q3 | How concentrated is customer value, and which RFM segments hold it? | RFM segmentation (Section 5.8); NTILE deciles | SQL `q4`, `q6`, Fig 08-09 |
-| Q4 | Which high-value customers are lapsing, and how much spend is at stake? | RFM x Monetary score; Y1 vs Y2 spend of the lapsing pool | SQL `q10`, scenario table |
-| Q5 | When and where should the next promotion run? | Seasonality (calendar-month share), weekday x hour heat map, region test | SQL `q9`, Fig 04, tests T2-T3 |
+| Q1 | How has net revenue trended, and is year-on-year growth statistically real? | Time-series view (Section 4.8): monthly trend, MoM, 3-month moving average, YoY on two complete trading years; paired test | `sql/queries.sql` q1, Fig 02-03, test T1 |
+| Q2 | Which product families and countries drive growth (or decline)? | Conditional aggregation Y1 vs Y2; GROUP BY ... HAVING (>= 10 customers) | q3, q7, Fig 10-11 |
+| Q3 | How concentrated is customer value, and which RFM segments hold it? | RFM segmentation (Section 5.8); NTILE deciles | q4, q6, Fig 08-09 |
+| Q4 | Which high-value customers are lapsing, and how much spend is at stake? | RFM x Monetary score; Y1 vs Y2 spend of the lapsing pool | q10, scenario table |
+| Q5 | When and where should the next promotion run? | Seasonality (calendar-month share), weekday x hour heat map, region test | q9, Fig 04, tests T2-T3 |
 
 ## 5. How success will be measured
 **Analytical (is the work trustworthy?)**

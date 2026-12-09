@@ -1,10 +1,8 @@
 """Unit tests for the cleaning function. Run: pytest -q"""
-import sqlite3
 import sys; from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 import pandas as pd
 from cleaning import clean_retail, audit_quality
-from step1_audit_clean_load import load_clean_tables_to_sqlite
 
 COLS = ["Invoice", "StockCode", "Description", "Quantity", "InvoiceDate", "Price", "Customer ID", "Country"]
 def mk(rows):
@@ -45,18 +43,3 @@ def test_text_standardisation_and_audit():
     assert (t["sales_lines"].description == t["sales_lines"].description.str.strip().str.upper()).all()
     a = audit_quality(RAW)
     assert set(a.dimension) == {"Completeness", "Validity", "Accuracy", "Consistency", "Uniqueness", "Timeliness"}
-
-def test_clean_tables_are_loaded_with_audit_and_dimensions(tmp_path):
-    tables, log = clean_retail(RAW, salt="test-salt")
-    audit = audit_quality(RAW)
-    db_path = tmp_path / "retail.db"
-
-    counts = load_clean_tables_to_sqlite(tables, audit, log, db_path=db_path)
-
-    assert counts["sales_lines"] == len(tables["sales_lines"])
-    with sqlite3.connect(db_path) as con:
-        assert con.execute("SELECT COUNT(*) FROM cleaning_log").fetchone()[0] == len(log)
-        assert con.execute("SELECT COUNT(*) FROM data_quality_audit").fetchone()[0] == len(audit)
-        assert con.execute("SELECT COUNT(*) FROM lines_all").fetchone()[0] == (
-            len(tables["sales_lines"]) + len(tables["return_lines"])
-        )

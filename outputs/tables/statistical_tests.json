@@ -31,19 +31,19 @@
     "test": "Chi-square test of independence: lapsed vs active by UK / International",
     "table": {
       "Active (R>=3)": {
-        "International": 336,
-        "UK": 3174
+        "International": 335,
+        "UK": 3175
       },
       "Lapsed (R<=2)": {
-        "International": 181,
-        "UK": 2160
+        "International": 182,
+        "UK": 2159
       }
     },
-    "chi2": 5.681951083843136,
-    "p": 0.017140297096461907,
-    "lapsed_pct_uk": 40.49493813273341,
-    "lapsed_pct_intl": 35.009671179883945,
-    "cramers_v": 0.031162600793765715
+    "chi2": 5.242563971074338,
+    "p": 0.02204076714675418,
+    "lapsed_pct_uk": 40.476190476190474,
+    "lapsed_pct_intl": 35.20309477756286,
+    "cramers_v": 0.029933453141948962
   },
   "EDA_extras": {
     "spearman_price_qty": -0.42421698972383365,

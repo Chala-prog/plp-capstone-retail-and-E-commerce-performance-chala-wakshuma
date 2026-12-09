@@ -1,108 +1,93 @@
 # Retail & E-commerce Performance - Capstone
 
-**Track:** Retail and E-commerce Performance | **Author:** [Chala Wakshuma](https://github.com/Chala-prog) | **Dataset:** UCI *Online Retail II*
+**Track:** Retail and E-commerce Performance | **Dataset:** UCI *Online Retail II* | **Author:** Chala Wakshuma
 
-## Business problem
+## 1. Business problem
+A UK online giftware retailer has two years of transaction history that nobody has analysed properly. The Commercial Director must decide **how to allocate the next promotional campaign** (which customers, regions, product families and timing) and needs to know:
 
-The Commercial Director must allocate limited promotion spend between retaining
-valuable customers, reactivating lapsed buyers, and growing product or regional
-sales. The analysis asks which products and regions drive growth, which
-customers are valuable or at risk, and where the next promotion should be
-targeted.
+> **Which products and regions drive growth, which customers are most valuable and at risk, and where should the next promotion be targeted?**
 
-**Decision:** prioritize a measured, targeted win-back before the autumn peak
-instead of launching an untargeted blanket discount.
+The full brief (stakeholder, decision, five analytical questions, success measures) is in [`docs/01_project_brief.md`](docs/01_project_brief.md).
 
-## Key findings
-
-Revenue is nearly flat (+1.5%, paired-test p = 0.65) and concentrated in
-repeat customers; **342 high-value customers have lapsed (£941k in year 1 to
-£184k in year 2)**. September–November contribute about 37% of annual sales. The
-recommendation is a controlled win-back campaign before that peak, not a blanket
-discount.
+## 2. Key findings
 | | Year 1 (Dec09-Nov10) | Year 2 (Dec10-Nov11) | Change |
 |---|---|---|---|
-| Net revenue | £9.16m | £9.29m | +1.5% (not significant) |
+| Net revenue | £9.16m | £9.29m | **+1.5%** (paired t-test p = 0.65: not significant) |
 | Orders | 19,684 | 18,897 | -4.0% |
 | Average order value | £474 | £501 | +5.7% |
 | Return rate | 1.9% | 1.9% | flat |
-| Guest share of revenue | 11.4% | 14.9% | rising |
+| Guest (no customer ID) share of revenue | 11.4% | 14.9% | rising |
 
-Full KPI definitions: `outputs/tables/kpi_scorecard.csv`.
+1. **Growth is flat, and autumn carries the year:** September-November is about 37% of annual revenue.
+2. **Value is concentrated:** RFM shows 25% of customers ("Champions") generate 70% of spend; the top decile generates 63%.
+3. **344 high-value customers are slipping away** (At Risk / Can't Lose Them): spend fell from **£951k to £179k**.
+4. **Growth comes from specific ranges and markets:** Kitchen & dining (+£267k), Storage (+£127k), Seasonal (+£61k); France, Spain, Belgium and Australia. Candles & fragrance fell 25%. The UK (84% of revenue) is flat.
+5. **Recommendation:** a targeted **win-back campaign launched before the Sep-Nov peak** (with a 20% hold-out group), not a blanket discount. Scenario net gain: **£34k / £64k / £128k** (low / base / high) - assumptions, not forecasts.
 
-## Dataset (source, licence, date accessed)
-- **Online Retail II** - Chen, D. (2012). UCI Machine Learning Repository. https://doi.org/10.24432/C5CG6D - https://archive.ics.uci.edu/dataset/502/online+retail+ii
-- **Licence:** Creative Commons Attribution 4.0 International (CC BY 4.0). **Date accessed:** 8 December 2026.
-- **Copy used:** the Kaggle-hosted CSV of the same dataset (https://www.kaggle.com/code/johnmantios/online-retail-ii-rfm-clustering-analysis/input), checked identical across three uploads (MD5 b976b68a99a7131a981e285753b68bb6, 1,067,371 rows, 8 columns).
-- 1,067,371 invoice lines from a UK online giftware retailer, 1 Dec 2009 - 9 Dec 2011. No generator was used.
+See [`reports/executive_summary.md`](reports/executive_summary.md) for the one-page summary with recommendations, impact and limitations.
 
-## How to run and reproduce
+## 3. Tools
+Python 3.10+ (pandas, NumPy, SciPy, Matplotlib, openpyxl), SQLite (via `sqlite3` and `pd.read_sql`), Jupyter notebooks, pytest, Looker Studio (dashboard), Excel (stakeholder summary), PowerPoint (slides). Full list in [`requirements.txt`](requirements.txt).
+
+## 4. Repository structure
+```
+README.md                      this file
+requirements.txt               every library used (one per line)
+run_all.py                     re-creates every number and chart
+data/
+  README.md                    source, licence, date accessed, download instructions, Ethics & Privacy Statement
+  raw/  processed/             git-ignored (raw CSV 95 MB; retail.db is regenerated)
+src/
+  cleaning.py                  reusable audit_quality() and clean_retail() -> (clean tables, cleaning log)
+  rfm.py  db.py  queries.py    RFM scoring, SQLite loader, SQL file loader
+  step0_get_data.py            download / convert the raw data
+  export_reports.py            builds reports/ (Excel, dashboard image, visual report) and dashboard/data/
+  config.py  utils.py
+notebooks/
+  01_cleaning.ipynb            six-dimension audit, cleaning log, load to SQLite
+  02_eda.ipynb                 univariate, time series, bivariate, RFM segmentation + charts
+  03_analysis.ipynb            SQL via pd.read_sql, KPI scorecard + definitions, statistical tests, scenario
+sql/
+  queries.sql                  10 commented queries (JOIN, GROUP BY + HAVING, window functions)
+reports/
+  executive_summary.md/.pdf    1-2 pages: Big Idea, findings, recommendations, impact, limitations (+ .docx)
+  slides.pdf  (slides.pptx)    10-slide deck with speaker notes
+  stakeholder_summary.xlsx     filterable summary table + KPI, trend, segment and scenario sheets
+  visual_report.pdf            charts report;  dashboard.png = dashboard layout
+dashboard/data/                privacy-safe CSV data pack for Looker Studio
+docs/                          project brief, data quality audit, analysis notes, dashboard build guide, presentation script
+outputs/                       generated figures/ and tables/ (KPI scorecard, SQL results, test results)
+tests/                         pytest tests for the cleaning function and SQL file
+```
+
+## 5. How to run
 ```bash
 git clone https://github.com/Chala-prog/plp-capstone-retail-and-E-commerce-performance-chala-wakshuma
 cd plp-capstone-retail-and-E-commerce-performance-chala-wakshuma
-python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
+python -m venv .venv && source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-python run_all.py            # downloads data if absent, then steps 1-5 (about 1-3 minutes)
-pytest -q                    # unit tests for the cleaning function
-jupyter notebook             # open notebooks/01_cleaning.ipynb, 02_eda.ipynb, or 03_analysis.ipynb
+python run_all.py                                         # downloads data if absent, runs the 3 notebooks, builds reports/
+pytest -q                                                 # unit tests
 ```
-On Windows, activate the environment with `.venv\Scripts\activate`. Optional:
-set `RETAIL_SALT` to a private value to reuse the pseudonymisation salt;
-otherwise a random `.salt` file is created and git-ignored. Aggregate results
-do not depend on the salt.
+Or open the notebooks in order: `01_cleaning` -> `02_eda` -> `03_analysis`, then run `python src/export_reports.py`.
+The raw file is >50 MB and not stored in Git; `run_all.py` fetches it (see [`data/README.md`](data/README.md)). Optional: `export RETAIL_SALT="..."` sets the pseudonymisation salt (otherwise a git-ignored `.salt` file is created); aggregate results do not depend on it.
 
-## Tools
+## 6. Dashboard link
+**Live Looker Studio dashboard:** _paste your public link here_ (`https://lookerstudio.google.com/reporting/...`)
 
-Python, pandas, NumPy, SciPy, Matplotlib, SQLite, Jupyter, and Excel/OpenPyXL
-are used for cleaning, analysis, visualisation, and reporting. The dashboard
-data pack is designed for Looker Studio.
+Build steps, calculated fields and acceptance checks: [`docs/05_dashboard_build_guide.md`](docs/05_dashboard_build_guide.md). Data pack: `dashboard/data/` (aggregates only). Layout preview: ![dashboard](reports/dashboard.png)
 
-## Where each task is delivered
-| Phase / task | Deliverable |
-|---|---|
-| 1. Ask - project brief | `docs/01_project_brief.md` |
-| 2. Prepare - source, licence, grain, fields, ethics & privacy (Sec. 3.23) | `docs/02_data_and_ethics.md` |
-| 3. Process - six-dimension audit, reusable cleaning function + log, SQLite | `src/cleaning.py` (`audit_quality`, `clean_retail`), `src/step1_audit_clean_load.py`, `notebooks/01_cleaning.ipynb`, `docs/03_data_quality_audit.md`, `outputs/tables/cleaning_log.csv`, `data/processed/retail.db` (generated) |
-| 4. Analyse (SQL) - 10 queries incl. JOIN, GROUP BY + HAVING, window functions | `sql/q1...q10.sql`, `src/step3_sql_analysis.py`, `outputs/tables/sql/` |
-| 4. Analyse (Python) - EDA, KPI scorecard, statistical tests, RFM | `src/step2_rfm.py`, `src/step4_eda_kpi_stats.py`, `notebooks/02_eda.ipynb`, `notebooks/03_analysis.ipynb`, `outputs/figures/`, `outputs/tables/`, `docs/04_analysis_notes.md` |
-| 5. Share - dashboard (Looker Studio) | `dashboard/data/` (privacy-safe data pack), [`reports/dashboard.png`](reports/dashboard.png), `docs/05_dashboard_build_guide.md` |
-| 5. Share - Excel summary | [`reports/stakeholder_summary.xlsx`](reports/stakeholder_summary.xlsx) (filterable tables and scenario assumptions) |
-| 5. Share - executive summary | [`reports/executive_summary.md`](reports/executive_summary.md) |
-| 6. Act - presentation + live code | [`reports/slides.pdf`](reports/slides.pdf) (10 slides), `presentation/retail_capstone_presentation.pptx`, `docs/07_presentation_script.md`, `notebooks/` |
+## 7. Data source, licence and date accessed
+Chen, D. (2012). *Online Retail II* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5CG6D - https://archive.ics.uci.edu/dataset/502/online+retail+ii (Kaggle copy: https://www.kaggle.com/code/johnmantios/online-retail-ii-rfm-clustering-analysis/input).
+**Licence:** CC BY 4.0. **Date accessed:** 7 December 2026. No generator was used. Ethics and privacy: [`data/README.md`](data/README.md).
 
-**Dashboard link:** [View the dashboard preview](https://github.com/Chala-prog/plp-capstone-retail-and-E-commerce-performance-chala-wakshuma/blob/main/reports/dashboard.png). A public Looker Studio URL is not configured; follow `docs/05_dashboard_build_guide.md` to publish the data pack from your account.
+## 8. Method notes and limitations
+- **Trading years** are Dec-Nov so both comparison years are complete (Dec 2011 is partial). Revenue is merchandise only; returns are modelled; same-day order/cancellation pairs are netted (1,331 pairs); outliers are flagged, not deleted.
+- **RFM:** Frequency = distinct invoices; Monetary = gross - returns; quintile scores; ten named segments.
+- **Limitations:** 2009-2011 single-retailer data (method, not current sizing); 23% of lines have no customer ID; product families are inferred from keywords; 12 monthly pairs give low statistical power; RFM is descriptive; scenario figures are assumptions; the dashboard must be published from your own Google account.
 
-## Repository structure
-```
-src/            config.py, cleaning.py (reusable), utils.py, step0..step5 pipeline scripts
-sql/            queries.sql plus q1..q10 analysis queries
-tests/          pytest unit tests for clean_retail / audit_quality
-notebooks/      01_cleaning.ipynb, 02_eda.ipynb, 03_analysis.ipynb, live walkthrough
-outputs/        figures/ (11 PNGs), tables/ (KPI, audit, log, SQL results, tests), excel/
-dashboard/      data/ (3 CSVs for Looker Studio), dashboard_preview.png
-reports/        executive_summary.md, dashboard.png, slides.pdf, stakeholder_summary.xlsx
-docs/           brief, data & ethics, audit, analysis notes, dashboard guide, exec summary, presentation script
-presentation/   deck (.pptx) + build script
-data/           raw/ and processed/ are git-ignored (see data/README.md)
-```
+## 9. Author details
+**Chala Wakshuma** - Junior Data Analyst, Power Learn Project (PLP) Africa capstone, Retail and E-commerce Performance track.
+GitHub: [@Chala-prog](https://github.com/Chala-prog) | Email / LinkedIn: _add here_
 
-## Key analytical decisions
-- **Trading years** are Dec-Nov so both comparison years are complete (Dec 2011 is partial).
-- **Merchandise only:** postage, fees, manual and voucher lines are separated; returns are modelled, not dropped.
-- **Reversals netted:** an order and its cancellation (same customer, product and quantity, <= 24h) are removed as data-entry corrections (1,331 pairs).
-- **RFM:** Frequency = distinct invoices; Monetary = gross - returns; quintile scores 1-5; ten named segments. Outliers are flagged, not deleted.
-- **Statistics:** paired t-test (+ Wilcoxon) for growth, Mann-Whitney for skewed order values, chi-square for lapse by region - each with effect size and interpretation.
-
-## Privacy
-Customer ID is replaced by a salted HMAC-SHA256 pseudonym inside `clean_retail()`; raw IDs never reach the database or any export. Published outputs are aggregates; countries with < 10 customers are pooled. See `docs/02_data_and_ethics.md`. **Do not commit `data/raw/`, `data/processed/` or `.salt`** (git-ignored).
-
-## Limitations
-2009-2011 single-retailer data (method, not current sizing); 23% of lines lack a customer ID; product families are inferred from keywords; 12 monthly pairs give low statistical power; RFM is descriptive; scenario figures are assumptions; the Looker Studio report must be built in your own Google account (guide provided).
-
-## Licence
-Code: MIT (`LICENSE`). Data: CC BY 4.0 (Chen, 2012).
-
-## Author details
-
-**Chala Wakshuma** — Junior Data Analyst, Retail and E-commerce Performance
-capstone. [GitHub profile](https://github.com/Chala-prog).
+Code: MIT ([`LICENSE`](LICENSE)). Data: CC BY 4.0 (Chen, 2012).
