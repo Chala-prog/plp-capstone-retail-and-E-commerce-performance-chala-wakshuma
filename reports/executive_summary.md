@@ -31,3 +31,5 @@ Reactivating 10% / 15% / 25% of the pool at 40% / 50% / 60% of its former spend,
 - **Data treatment:** exact duplicates (3.2%) removed; same-day order/cancel pairs netted; prices assumed ex-VAT.
 
 *All numbers reproduce with `python run_all.py`. Customer IDs are pseudonymised; no individual-level data are published.*
+
+*Live dashboard: https://datastudio.google.com/reporting/2f39a5a0-4813-4f05-99b2-9ae0490305d0*
