@@ -1,0 +1,28 @@
+date_range,tile,use_data_source,formula,expected_value
+Year 1 (Dec 2009 - Nov 2010),Net revenue,fact_sales_month_country_family.csv,SUM(net_revenue),9156156.0
+Year 1 (Dec 2009 - Nov 2010),Gross revenue,fact_sales_month_country_family.csv,SUM(gross_revenue),9338040.0
+Year 1 (Dec 2009 - Nov 2010),Returns value,fact_sales_month_country_family.csv,SUM(returns_value),181884.0
+Year 1 (Dec 2009 - Nov 2010),Return rate (%),fact_sales_month_country_family.csv,SUM(returns_value)/SUM(gross_revenue),1.95
+Year 1 (Dec 2009 - Nov 2010),Orders,fact_orders.csv,SUM(orders),19684.0
+Year 1 (Dec 2009 - Nov 2010),"Order value total (= GROSS revenue, not net)",fact_orders.csv,SUM(order_value),9338040.0
+Year 1 (Dec 2009 - Nov 2010),Average order value,fact_orders.csv,SUM(order_value)/SUM(orders),474.4
+Year 1 (Dec 2009 - Nov 2010),Units per order,fact_orders.csv,SUM(units)/SUM(orders),284.1
+Year 1 (Dec 2009 - Nov 2010),Guest share of revenue (%),fact_orders.csv,SUM(order_value) where segment = Guest / SUM(order_value),11.4
+Year 2 (Dec 2010 - Nov 2011),Net revenue,fact_sales_month_country_family.csv,SUM(net_revenue),9293141.0
+Year 2 (Dec 2010 - Nov 2011),Gross revenue,fact_sales_month_country_family.csv,SUM(gross_revenue),9471427.0
+Year 2 (Dec 2010 - Nov 2011),Returns value,fact_sales_month_country_family.csv,SUM(returns_value),178286.0
+Year 2 (Dec 2010 - Nov 2011),Return rate (%),fact_sales_month_country_family.csv,SUM(returns_value)/SUM(gross_revenue),1.88
+Year 2 (Dec 2010 - Nov 2011),Orders,fact_orders.csv,SUM(orders),18897.0
+Year 2 (Dec 2010 - Nov 2011),"Order value total (= GROSS revenue, not net)",fact_orders.csv,SUM(order_value),9471427.0
+Year 2 (Dec 2010 - Nov 2011),Average order value,fact_orders.csv,SUM(order_value)/SUM(orders),501.2
+Year 2 (Dec 2010 - Nov 2011),Units per order,fact_orders.csv,SUM(units)/SUM(orders),272.5
+Year 2 (Dec 2010 - Nov 2011),Guest share of revenue (%),fact_orders.csv,SUM(order_value) where segment = Guest / SUM(order_value),14.9
+All data (1 Dec 2009 - 9 Dec 2011),Net revenue,fact_sales_month_country_family.csv,SUM(net_revenue),18889697.0
+All data (1 Dec 2009 - 9 Dec 2011),Gross revenue,fact_sales_month_country_family.csv,SUM(gross_revenue),19254950.0
+All data (1 Dec 2009 - 9 Dec 2011),Returns value,fact_sales_month_country_family.csv,SUM(returns_value),365253.0
+All data (1 Dec 2009 - 9 Dec 2011),Return rate (%),fact_sales_month_country_family.csv,SUM(returns_value)/SUM(gross_revenue),1.9
+All data (1 Dec 2009 - 9 Dec 2011),Orders,fact_orders.csv,SUM(orders),39393.0
+All data (1 Dec 2009 - 9 Dec 2011),"Order value total (= GROSS revenue, not net)",fact_orders.csv,SUM(order_value),19254950.0
+All data (1 Dec 2009 - 9 Dec 2011),Average order value,fact_orders.csv,SUM(order_value)/SUM(orders),488.8
+All data (1 Dec 2009 - 9 Dec 2011),Units per order,fact_orders.csv,SUM(units)/SUM(orders),278.6
+All data (1 Dec 2009 - 9 Dec 2011),Guest share of revenue (%),fact_orders.csv,SUM(order_value) where segment = Guest / SUM(order_value),13.4

@@ -33,7 +33,7 @@ pres.addSection({ title: "Open" });
 let s = pres.addSlide({ masterName: "TITLE_DARK", sectionTitle: "Open" });
 s.addText("Who drives growth, who is slipping away, and where should the next promotion aim?", { x: 0.7, y: 1.2, w: 8.6, h: 1.6, fontSize: 30, bold: true, color: "FFFFFF", margin: 0, isTextBox: true, valign: "top" });
 s.addText("Retail & E-commerce Performance  |  RFM segmentation and time-series analysis of 1.07m invoice lines", { x: 0.7, y: 3.1, w: 8.6, h: 0.5, fontSize: 14, color: "C9D6E8", margin: 0, isTextBox: true });
-s.addText("Chala Wakshuma  |  Junior Data Analyst  |  Data: UCI Online Retail II (CC BY 4.0)\nLive dashboard: https://datastudio.google.com/s/u7AkbOHH6nc", { x: 0.7, y: 4.45, w: 8.6, h: 0.7, fontSize: 11, color: "9FB3CC", margin: 0, isTextBox: true });
+s.addText("Chala Wakshuma  |  Junior Data Analyst  |  Data: UCI Online Retail II (CC BY 4.0)\nLive dashboard: https://datastudio.google.com/s/kVu4JE7gFjY", { x: 0.7, y: 4.45, w: 8.6, h: 0.7, fontSize: 11, color: "9FB3CC", margin: 0, isTextBox: true });
 s.addNotes("0:00-0:30. Introduce myself and the question the Commercial Director asked. One sentence answer teaser: revenue is flat, the core is concentrated, and 344 valuable customers are slipping.");
 
 // 2 Decision --------------------------------------------------------------

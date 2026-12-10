@@ -32,4 +32,4 @@ Reactivating 10% / 15% / 25% of the pool at 40% / 50% / 60% of its former spend,
 
 *All numbers reproduce with `python run_all.py`. Customer IDs are pseudonymised; no individual-level data are published.*
 
-*Live dashboard: https://datastudio.google.com/s/u7AkbOHH6nc*
+*Live dashboard: https://datastudio.google.com/s/kVu4JE7gFjY*

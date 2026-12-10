@@ -241,6 +241,30 @@ segout["recommended_action"] = segout.segment.map(ACTIONS)
 segout[["segment", "customers", "spend", "pct_customers", "pct_spend", "avg_spend", "med_recency", "recommended_action"]].round(1).to_csv(DASH_DIR / "rfm_segment_summary.csv", index=False)
 print("Dashboard pack rows:", len(fact), len(o), len(segout))
 
+
+# ================================================================ EXPECTED DASHBOARD VALUES (reconciliation table)
+# What every Looker Studio tile must show, computed from the SAME CSVs that are uploaded to Looker Studio.
+wins = {"Year 1 (Dec 2009 - Nov 2010)": ("2009-12-01", "2010-11-30"), "Year 2 (Dec 2010 - Nov 2011)": ("2010-12-01", "2011-11-30"),
+        "All data (1 Dec 2009 - 9 Dec 2011)": ("2009-12-01", "2011-12-09")}
+exp = []
+for wname, (lo, hi) in wins.items():
+    ff = fact[(fact.month_start >= lo[:7] + "-01") & (fact.month_start <= hi)]
+    oo = o[(o.invoice_date >= lo) & (o.invoice_date <= hi)]
+    orders = oo.orders.sum(); gross = ff.gross_revenue.sum(); ret = ff.returns_value.sum()
+    exp += [(wname, "Net revenue", "fact_sales_month_country_family.csv", "SUM(net_revenue)", round(ff.net_revenue.sum(), 0)),
+            (wname, "Gross revenue", "fact_sales_month_country_family.csv", "SUM(gross_revenue)", round(gross, 0)),
+            (wname, "Returns value", "fact_sales_month_country_family.csv", "SUM(returns_value)", round(ret, 0)),
+            (wname, "Return rate (%)", "fact_sales_month_country_family.csv", "SUM(returns_value)/SUM(gross_revenue)", round(100 * ret / gross, 2)),
+            (wname, "Orders", "fact_orders.csv", "SUM(orders)", int(orders)),
+            (wname, "Order value total (= GROSS revenue, not net)", "fact_orders.csv", "SUM(order_value)", round(oo.order_value.sum(), 0)),
+            (wname, "Average order value", "fact_orders.csv", "SUM(order_value)/SUM(orders)", round(oo.order_value.sum() / orders, 1)),
+            (wname, "Units per order", "fact_orders.csv", "SUM(units)/SUM(orders)", round(oo.units.sum() / orders, 1)),
+            (wname, "Guest share of revenue (%)", "fact_orders.csv", "SUM(order_value) where segment = Guest / SUM(order_value)",
+             round(100 * oo[oo.segment.str.startswith("Guest")].order_value.sum() / oo.order_value.sum(), 1))]
+exp = pd.DataFrame(exp, columns=["date_range", "tile", "use_data_source", "formula", "expected_value"])
+exp.to_csv(DASH_DIR / "expected_dashboard_values.csv", index=False)
+print(exp.pivot(index="tile", columns="date_range", values="expected_value").to_string())
+
 # ================================================================ DASHBOARD PREVIEW (PNG mock-up of Looker Studio layout)
 NAVY, TEAL, ORANGE, GREY = "#1F3A5F", "#2A9D8F", "#E76F51", "#9AA5B1"
 gbp = FuncFormatter(lambda x, _: f"£{x/1e6:.1f}m" if abs(x) >= 1e6 else f"£{x/1e3:.0f}k")

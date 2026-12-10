@@ -2,7 +2,7 @@
 
 **Track:** Retail and E-commerce Performance | **Dataset:** UCI *Online Retail II* | **Author:** Chala Wakshuma
 
-**Live dashboard:** [Looker Studio report](https://datastudio.google.com/s/u7AkbOHH6nc) | **Run in browser:** see section 5
+**Live dashboard:** [Looker Studio report](https://datastudio.google.com/s/kVu4JE7gFjY) | **Run in browser:** see section 5
 
 ## 1. Business problem
 A UK online giftware retailer has two years of transaction history that nobody has analysed properly. The Commercial Director must decide **how to allocate the next promotional campaign** (which customers, regions, product families and timing) and needs to know:
@@ -78,9 +78,11 @@ Or open the notebooks in order: `01_cleaning` -> `02_eda` -> `03_analysis`, then
 The raw file is >50 MB and not stored in Git; `run_all.py` fetches it (see [`data/README.md`](data/README.md)). Optional: `export RETAIL_SALT="..."` sets the pseudonymisation salt (otherwise a git-ignored `.salt` file is created); aggregate results do not depend on it.
 
 ## 6. Dashboard link
-**Live Looker Studio dashboard: [open the dashboard](https://datastudio.google.com/s/u7AkbOHH6nc)**
+**Live Looker Studio dashboard: [open the dashboard](https://datastudio.google.com/s/kVu4JE7gFjY)**
 
 The report has six KPI scorecards, a monthly net-revenue trend, breakdowns by product family, country and RFM segment, and filter controls (date range, country group, product family).
+
+**Reconciling the dashboard with this repo:** each tile's expected value for each date range is in [`dashboard/data/expected_dashboard_values.csv`](dashboard/data/expected_dashboard_values.csv) and the troubleshooting table in the guide (set the date range explicitly: Year 2 = 1 Dec 2010 - 30 Nov 2011 shows net revenue £9,293,141, 18,897 orders, AOV £501.20). Note `fact_orders.order_value` is *gross*; net revenue comes from `fact_sales_month_country_family`.
 
 Build steps, calculated fields and acceptance checks: [`docs/05_dashboard_build_guide.md`](docs/05_dashboard_build_guide.md). Data pack: `dashboard/data/` (aggregates only). Layout preview (static image): ![dashboard](reports/dashboard.png)
 
