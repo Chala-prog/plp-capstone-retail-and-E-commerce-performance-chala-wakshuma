@@ -76,7 +76,7 @@ Or open the notebooks in order: `01_cleaning` -> `02_eda` -> `03_analysis`, then
 The raw file is >50 MB and not stored in Git; `run_all.py` fetches it (see [`data/README.md`](data/README.md)). Optional: `export RETAIL_SALT="..."` sets the pseudonymisation salt (otherwise a git-ignored `.salt` file is created); aggregate results do not depend on it.
 
 ## 6. Dashboard link
-**Live Looker Studio dashboard:** _paste your public link here_ (`https://lookerstudio.google.com/reporting/...`)
+**Live Looker Studio dashboard:** _paste your public link here_ (`[https://lookerstudio.google.com/reporting/...](https://datastudio.google.com/reporting/2f39a5a0-4813-4f05-99b2-9ae0490305d0)`)
 
 Build steps, calculated fields and acceptance checks: [`docs/05_dashboard_build_guide.md`](docs/05_dashboard_build_guide.md). Data pack: `dashboard/data/` (aggregates only). Layout preview: ![dashboard](reports/dashboard.png)
 
