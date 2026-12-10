@@ -2,7 +2,7 @@
 
 **Track:** Retail and E-commerce Performance | **Dataset:** UCI *Online Retail II* | **Author:** Chala Wakshuma
 
-**Live dashboard:** [Looker Studio report](https://datastudio.google.com/reporting/2f39a5a0-4813-4f05-99b2-9ae0490305d0) | **Run in browser:** see section 5
+**Live dashboard:** [Looker Studio report](https://datastudio.google.com/s/u7AkbOHH6nc) | **Run in browser:** see section 5
 
 ## 1. Business problem
 A UK online giftware retailer has two years of transaction history that nobody has analysed properly. The Commercial Director must decide **how to allocate the next promotional campaign** (which customers, regions, product families and timing) and needs to know:
@@ -78,7 +78,7 @@ Or open the notebooks in order: `01_cleaning` -> `02_eda` -> `03_analysis`, then
 The raw file is >50 MB and not stored in Git; `run_all.py` fetches it (see [`data/README.md`](data/README.md)). Optional: `export RETAIL_SALT="..."` sets the pseudonymisation salt (otherwise a git-ignored `.salt` file is created); aggregate results do not depend on it.
 
 ## 6. Dashboard link
-**Live Looker Studio dashboard: [open the dashboard](https://datastudio.google.com/reporting/2f39a5a0-4813-4f05-99b2-9ae0490305d0)**
+**Live Looker Studio dashboard: [open the dashboard](https://datastudio.google.com/s/u7AkbOHH6nc)**
 
 The report has six KPI scorecards, a monthly net-revenue trend, breakdowns by product family, country and RFM segment, and filter controls (date range, country group, product family).
 
