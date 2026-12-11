@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Test and coverage output
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local data and credentials
+/data/raw/
+/data/processed/
+/.salt
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
