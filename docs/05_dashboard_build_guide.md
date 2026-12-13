@@ -1,6 +1,6 @@
 # Phase 5 - Share: Looker Studio dashboard build guide (Lab 4.7)
 
-> **Published report:** https://datastudio.google.com/s/kVu4JE7gFjY
+> **Published report:** https://datastudio.google.com/s/qc5gYRzlBsY
 >
 > A Looker Studio report lives in your Google account, so it cannot be committed to GitHub as a file. This guide plus the data pack reproduces it in about 30 minutes. `reports/dashboard.png` shows the target layout. **After building, paste your report's public view link into `README.md`.**
 
